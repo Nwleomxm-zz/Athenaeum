@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Athenaeum — Library Borrowing System</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="auth-shell">
+  <!-- Left: hero -->
+  <div class="auth-hero">
+    <div class="brand-mark"><span class="glyph">A</span> Athenaeum</div>
+    <div>
+      <h1>The library, catalogued and current.</h1>
+      <p class="lede">Search the stacks, request a borrow, and track every due date — all in one shared ledger for students and librarians.</p>
+    </div>
+    <div class="catalog-stamp">Est. Card Catalog System &middot; No. 0417</div>
+  </div>
+
+  <!-- Right: auth forms -->
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log In</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-view active" id="view-login">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Log in as a librarian or a registered student.</p>
+        <div class="form-error" id="login-error"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        </form>
+        <div class="demo-note">Librarian demo account &mdash; username: <strong>admin</strong> / password: <strong>admin123</strong></div>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-view" id="view-register">
+        <h2>Create a student account</h2>
+        <p class="auth-sub">Registration is required before you can log in and borrow books.</p>
+        <div class="form-error" id="register-error"></div>
+        <div class="form-success" id="register-success"></div>
+        <form id="register-form">
+          <div class="field">
+            <label for="reg-fullname">Full name</label>
+            <input type="text" id="reg-fullname" required />
+          </div>
+          <div class="field">
+            <label for="reg-studentid">Student ID</label>
+            <input type="text" id="reg-studentid" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required />
+          </div>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" autocomplete="new-password" required minlength="4" />
+            <div class="field-hint">Minimum 4 characters.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

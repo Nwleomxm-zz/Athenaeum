@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Athenaeum — Student Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="mobile-topbar">
+  <div class="brand-mark"><span class="glyph" style="width:26px;height:26px;font-size:0.9rem;">A</span> Athenaeum</div>
+  <button id="menu-toggle">Menu</button>
+</div>
+
+<div class="app-shell">
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand-mark"><span class="glyph">A</span> Athenaeum</div>
+
+    <div class="sidebar-label">Browse</div>
+    <button class="nav-item active" data-view="dashboard"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span> Dashboard</button>
+    <button class="nav-item" data-view="search"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></span> Search Books</button>
+
+    <div class="sidebar-label">My Account</div>
+    <button class="nav-item" data-view="borrowed"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-2.1-1.4-4.9-1.8-8-1v13c3.1-.8 5.9-.4 8 1 2.1-1.4 4.9-1.8 8-1v-13c-3.1-.8-5.9-.4-8 1z"/><path d="M12 6.5v13"/></svg></span> Currently Borrowed</button>
+    <button class="nav-item" data-view="pending"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6.5h11M8 12h11M8 17.5h11"/><circle cx="4.2" cy="6.5" r="1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.2" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span> Pending Requests</button>
+    <button class="nav-item" data-view="history"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l4 2"/></svg></span> Borrow History</button>
+
+    <div class="sidebar-foot">
+      <div class="who">Signed in as<strong id="who-name">Student</strong></div>
+      <button class="btn btn-outline btn-block btn-sm" id="logout-btn">Log Out</button>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Overview</div>
+          <h1 id="welcome-heading">Welcome back</h1>
+        </div>
+      </div>
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Recently Added to the Catalog</h3>
+          <button class="btn btn-outline btn-sm" data-goto="search">Browse all books &rarr;</button>
+        </div>
+        <div class="catalog-grid" id="recent-books-grid"></div>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="view" id="view-search">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Browse</div>
+          <h1>Search Books</h1>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="text" id="search-input" class="grow" placeholder="Search by title, author, or category…" />
+        <select id="search-category"><option value="">All categories</option></select>
+      </div>
+      <div class="catalog-grid" id="search-grid"></div>
+    </section>
+
+    <!-- CURRENTLY BORROWED -->
+    <section class="view" id="view-borrowed">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">My Account</div>
+          <h1>Currently Borrowed</h1>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Book</th><th>Category</th><th>Approved On</th><th>Status</th></tr></thead>
+            <tbody id="borrowed-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENDING -->
+    <section class="view" id="view-pending">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">My Account</div>
+          <h1>Pending Requests</h1>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Book</th><th>Requested On</th><th>Status</th></tr></thead>
+            <tbody id="pending-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="view" id="view-history">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">My Account</div>
+          <h1>Borrow History</h1>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Book</th><th>Requested</th><th>Approved</th><th>Returned</th><th>Status</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Book Detail Modal -->
+<div class="modal-backdrop" id="detail-modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div style="display:flex; gap:1rem; align-items:flex-start;">
+        <div class="cover-thumb" id="detail-cover" style="flex:0 0 60px; width:60px; height:82px;"></div>
+        <div>
+          <div class="detail-cat-tag" id="detail-cat"></div>
+          <h2 id="detail-title" style="margin-top:0.2em;"></h2>
+        </div>
+      </div>
+      <button class="modal-close" id="detail-modal-close">&times;</button>
+    </div>
+    <p id="detail-author" style="margin-bottom:0;"></p>
+    <dl class="detail-grid">
+      <div><dt>ISBN</dt><dd id="detail-isbn"></dd></div>
+      <div><dt>Publisher</dt><dd id="detail-publisher"></dd></div>
+      <div><dt>Published Year</dt><dd id="detail-year"></dd></div>
+      <div><dt>Copies Available</dt><dd id="detail-available"></dd></div>
+    </dl>
+    <div class="form-error" id="detail-error"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="detail-close-btn">Close</button>
+      <button type="button" class="btn btn-primary" id="detail-borrow-btn">Submit Borrow Request</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>
